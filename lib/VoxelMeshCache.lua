@@ -48,8 +48,7 @@ local function isAndroid()
   if testBackend and testBackend.android ~= nil then
     return testBackend.android and true or false
   end
-  local ok, osName = pcall(function() return love.system.getOS() end)
-  return ok and osName == "Android"
+  return V.require("HostOS").isAndroid()
 end
 
 local function ensureParent(fs, path)
